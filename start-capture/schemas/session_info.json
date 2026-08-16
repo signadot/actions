@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "required": ["id", "name"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "cluster": { "type": "string" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "closedAt": { "type": "string", "format": "date-time" }
+  }
+}

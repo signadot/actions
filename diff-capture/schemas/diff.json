@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "description": "A trafficmodels DiffResult. Embeds the captured requests and responses of both sides, so it grows with the traffic recorded.",
+  "properties": {
+    "baseline": { "type": "string" },
+    "target": { "type": "string" },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "by": { "type": "object" },
+          "diffs": { "type": "array", "items": { "type": "object" } }
+        }
+      }
+    }
+  }
+}

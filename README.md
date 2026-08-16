@@ -58,6 +58,10 @@ details. Actions that have no special rules can simply omit the section.
 | [`request-http`](request-http/ACTION.md) | Execute an HTTP request and capture the full roundtrip as structured JSON |
 | [`check`](check/ACTION.md) | Evaluate an Expr boolean expression against input JSON for pass/fail assertions |
 | [`eval`](eval/ACTION.md) | Evaluate an expression against named inputs and return the result |
+| [`smart-test`](smart-test/ACTION.md) | Run a Starlark smart test script and report its checks as one aggregate verdict |
+| [`start-capture`](start-capture/ACTION.md) | Open a traffic capture session that later steps record into |
+| [`end-capture`](end-capture/ACTION.md) | Close a traffic capture session so its captures can be compared |
+| [`diff-capture`](diff-capture/ACTION.md) | Compare two traffic capture sessions and report what differs |
 | [`k6`](k6/ACTION.md) | Run a k6 load test and capture the summary |
 | [`playwright`](playwright/ACTION.md) | Run Playwright browser tests and capture results |
 | [`run-container`](run-container/ACTION.md) | Execute a shell script inside a caller-specified container image |
