@@ -39,11 +39,15 @@ exposes `SIGNADOT_ROUTING_KEY`), `http` requests made by the script carry
 routing-key headers across all supported propagation formats — OTel baggage,
 tracestate, Jaeger, Datadog, and any `customHeaders` from the cluster's config.
 
-**Traffic capture is not available in a plan step.** The `capture=True` request
-option belongs to a smart test *job*, which runs inside a capture session the
-control plane opens for it. A plan step has no such session, so `capture=True`
-is inert here and the step logs a warning that no capture ID was found. Use a
-smart test job when you need the captured traffic.
+**Traffic capture.** Set `capture: true` on the step and the requests the
+script marks with `capture=True` are recorded, the same way a smart test job
+records them. The execution opens one capture session; each capture names the
+execution and the step that made the request. Requests the script does not mark
+are not recorded and travel their usual path.
+
+Capture covers HTTP and H2C. A TLS request is tunnelled rather than recorded,
+which is also true of a smart test job. A step that sets `capture: true` on a
+cluster with traffic capture disabled runs normally and records nothing.
 
 \input{results_file} is a path to append the raw check stream in NDJSON format.
 Multiple invocations can append to the same file.
@@ -93,8 +97,8 @@ of spreading it across a chain of `request-http` and `check` steps.
   followed by a `check` step says the same thing declaratively, and the
   capture output is available to later steps. Reach for a script when the
   step count starts growing, not for the first one.
-- **When you need the captured traffic.** Traffic capture is a job-only
-  feature (see above); a plan step cannot produce it.
+- **When the traffic is TLS and you need it recorded.** Capture covers HTTP
+  and H2C; a TLS request is tunnelled rather than recorded.
 
 `smart-test` emits the same aggregate shape `check-aggregate` produces and
 consumes, so a suite can mix smart tests and individual `check` steps and gate
